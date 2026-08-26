@@ -2,7 +2,7 @@
 
 Hjemmeside for Kajsa Li Paludan, skribent og foredragsholder.
 
-- **Live:** https://kajsali87.github.io/detderskalsiges/
+- **Live:** https://kajsapaludan.se (GitHub Pages svarer også på https://kajsali87.github.io/detderskalsiges/)
 - **Kilde:** [`index.html`](index.html) — én selvstændig fil. Alle billeder og skrifttyper er indlejret som data-URI'er, så siden virker overalt uden eksterne afhængigheder.
 - **Billedkilder:** [`assets/`](assets/) — de behandlede (sort/hvide, beskårne) billeder, der bruges på siden. Nyttige, hvis noget skal genbeskæres.
 
@@ -33,10 +33,37 @@ Hjemmeside for Kajsa Li Paludan, skribent og foredragsholder.
 
 Hero → Tre indgange → Citat → Essays → Foredrag → Om → Bøger → Samarbejde → Book → Støt → Nyhedsbrev → Footer.
 
+## Eget domæne (kajsapaludan.se)
+
+Filen [`CNAME`](CNAME) i repoets rod fortæller GitHub Pages, at siden skal svare på
+`kajsapaludan.se`. Domænet ligger hos Cloudflare (navneservere `nena`/`rocco.ns.cloudflare.com`).
+
+**DNS hos Cloudflare – disse records skal stå der:**
+
+| Type  | Navn | Værdi                  | Proxy |
+|-------|------|------------------------|-------|
+| A     | `@`  | `185.199.108.153`      | DNS only (grå sky) |
+| A     | `@`  | `185.199.109.153`      | DNS only |
+| A     | `@`  | `185.199.110.153`      | DNS only |
+| A     | `@`  | `185.199.111.153`      | DNS only |
+| AAAA  | `@`  | `2606:50c0:8000::153`  | DNS only |
+| AAAA  | `@`  | `2606:50c0:8001::153`  | DNS only |
+| AAAA  | `@`  | `2606:50c0:8002::153`  | DNS only |
+| AAAA  | `@`  | `2606:50c0:8003::153`  | DNS only |
+| CNAME | `www`| `kajsali87.github.io.` | DNS only |
+
+Vigtigt: proxy skal være slået **fra** (grå sky). Med orange sky kan GitHub ikke
+udstede sit HTTPS-certifikat, og siden ender i en redirect-løkke.
+
+Rør ikke ved eksisterende MX- eller TXT-records – mail afhænger af dem.
+
+På GitHub: **Settings → Pages → Custom domain** = `kajsapaludan.se`, og
+**Enforce HTTPS** slået til, når certifikatet er udstedt (kan tage op til et døgn).
+GitHub sender selv `www` videre til apex.
+
 ## Endnu ikke på plads
 
-- Booking-mail: `kontakt@kajsapaludan.dk` (bekræft/skift ved behov).
+- Booking-mail: `kontakt@kajsapaludan.dk` – `.dk`-domænet har ingen DNS i dag, så den adresse virker næppe. Skal formentlig være `kontakt@kajsapaludan.se` med MX-records hos Cloudflare.
 - MobilePay: svensk nummer indtil videre (skift til dansk for at undgå gebyr).
 - Betalt Substack-abonnement er ikke slået til endnu ("Bliv støttemedlem").
 - Facebook linker til profilen; X mangler et link.
-- Evt. eget domæne (fx `kajsapaludan.dk`) kan kobles på GitHub Pages.

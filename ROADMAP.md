@@ -28,10 +28,10 @@ Samler det strategiske arbejde bag siden, så intet går tabt. Kilder: to eksper
 
 ## Åbne beslutninger / config
 
-- Booking-mail: `kontakt@kajsapaludan.dk` (bekræft).
+- Booking-mail: `kontakt@kajsapaludan.dk` (bekræft – `.dk` har ingen DNS; skal måske være `.se`).
 - MobilePay: svensk nummer nu → skift til dansk for at undgå gebyr.
 - X/Twitter-link mangler i footer.
-- Evt. eget domæne `kajsapaludan.dk` på GitHub Pages.
+- Eget domæne `kajsapaludan.se` er koblet på GitHub Pages (se README).
 - CV-datoer (Growing Pathways m.fl.) — bekræft årstal.
 
 ## Undgå (fra reviews)
